@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Powered Task Scheduler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Powered Task Scheduler</p>
+          <h1>Plan smarter, spot urgent work faster, and keep your week under control.</h1>
+          <p class="hero-text">
+            Add tasks, let a simple machine learning model estimate priority, and track everything in
+            a focused dashboard built for students and productivity demos.
+          </p>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span id="totalTasks">0</span>
+              <p>Total Tasks</p>
+            </div>
+            <div class="metric-card">
+              <span id="completedTasks">0</span>
+              <p>Completed</p>
+            </div>
+            <div class="metric-card">
+              <span id="highPriorityTasks">0</span>
+              <p>High Priority</p>
+            </div>
+            <div class="metric-card">
+              <span id="avgConfidence">0%</span>
+              <p>AI Confidence</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="floating-card accent-red">
+            <span>High Priority</span>
+            <strong>Deadlines close? We highlight them first.</strong>
+          </div>
+          <div class="floating-card accent-yellow">
+            <span>Medium Priority</span>
+            <strong>Keep steady progress on important work.</strong>
+          </div>
+          <div class="floating-card accent-green">
+            <span>Low Priority</span>
+            <strong>Save light tasks for open time slots.</strong>
+          </div>
+          <div class="floating-card accent-blue">
+            <span>AI Advisor</span>
+            <strong>Confidence, reasons, and smart actions are visible for every task.</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel form-panel">
+          <div class="section-heading">
+            <p class="section-label">Task Input Form</p>
+            <h2>Add a new task</h2>
+          </div>
+          <form id="taskForm" class="task-form">
+            <label>
+              Task title
+              <input type="text" id="title" name="title" placeholder="Prepare ML presentation" required />
+            </label>
+            <label>
+              Deadline
+              <input type="date" id="deadline" name="deadline" required />
+            </label>
+            <label>
+              Importance (1-5)
+              <input type="number" id="importance" name="importance" min="1" max="5" value="3" required />
+            </label>
+            <label>
+              Estimated hours
+              <input type="number" id="estimatedHours" name="estimatedHours" min="1" max="100" step="0.5" value="2" required />
+            </label>
+            <button type="submit" class="primary-btn">Add Task</button>
+          </form>
+          <div id="formMessage" class="form-message" aria-live="polite"></div>
+        </section>
+
+        <section class="panel dashboard-panel">
+          <div class="section-heading row-heading">
+            <div>
+              <p class="section-label">Dashboard</p>
+              <h2>AI-ranked task cards</h2>
+            </div>
+            <button id="refreshBtn" class="ghost-btn" type="button">Refresh</button>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </section>
+
+        <section class="panel insights-panel">
+          <div class="section-heading">
+            <p class="section-label">AI Focus Engine</p>
+            <h2>What the scheduler recommends next</h2>
+          </div>
+          <p id="insightSummary" class="insight-summary">
+            Add tasks and the AI will build a focus queue based on urgency, workload, and impact.
+          </p>
+          <div id="alertList" class="alert-list"></div>
+          <div class="focus-panel">
+            <h3>Recommended Focus Queue</h3>
+            <div id="focusList" class="focus-list"></div>
+          </div>
+          <p id="productivityTip" class="productivity-tip"></p>
+        </section>
+
+        <section class="panel calendar-panel">
+          <div class="section-heading">
+            <p class="section-label">Calendar View</p>
+            <h2>Upcoming tasks by date</h2>
+          </div>
+          <div id="calendarView" class="calendar-view"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskCardTemplate">
+      <article class="task-card">
+        <div class="task-top">
+          <div>
+            <h3 class="task-title"></h3>
+            <p class="task-deadline"></p>
+          </div>
+          <span class="priority-badge"></span>
+        </div>
+        <div class="task-meta">
+          <span class="task-hours"></span>
+          <span class="task-importance"></span>
+          <span class="task-confidence"></span>
+          <span class="task-score"></span>
+          <span class="task-status"></span>
+        </div>
+        <p class="task-reason"></p>
+        <p class="task-action"></p>
+        <div class="task-actions">
+          <button class="complete-btn" type="button"></button>
+          <button class="delete-btn" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
